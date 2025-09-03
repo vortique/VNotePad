@@ -1,0 +1,107 @@
+﻿<Window x:Class="VNotePad.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VNotePad"
+        xmlns:fw="clr-namespace:SourceChord.FluentWPF;assembly=FluentWPF"
+        mc:Ignorable="d"
+        Icon="/Resources/Images/Logo/VNotePadLogo.ico"
+        Title="VNotePad" Height="700" Width="1200"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        FontFamily="Segoe UI Variable">
+
+    <StackPanel>
+        <Border Background="#f0f0f0" Height="40"
+                MouseDown="TitleBar_MouseDown">
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <!-- Left Elements -->
+                    <ColumnDefinition Width="*"/>
+                    <!-- Spacer -->
+                    <ColumnDefinition Width="Auto"/>
+                    <!-- Right elements -->
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/Resources/Images/Logo/VNotePadLogo.ico"
+                           Width="20" 
+                           Grid.Column="0"
+                           Margin="8 0 0 0"/>
+
+                    <TextBlock DataContext="{Binding FileActions}"
+                               Text="{Binding Document.Name}"
+                               Name="FileName"
+                               Grid.Column="0"
+                               Margin="10 0 0 0"
+                               VerticalAlignment="Center" />   
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="2">
+                    <Button Width="40"
+                    Background="#f0f0f0"
+                    BorderThickness="0"
+                    Command="{Binding MinimizeProgramCommand}">
+                        <Image Source="/Resources/Images/UI/HeaderBar/minimize.png"
+                       Width="13" />
+                    </Button>
+                    <Button Width="40"
+                    Background="#f0f0f0"
+                    BorderThickness="0"
+                    Command="{Binding MaximizeProgramCommand}">
+                        <Image Source="/Resources/Images/UI/HeaderBar/maximize.png"
+                       Width="10" />
+                    </Button>
+                    <Button Width="40"
+                    Background="#f0f0f0"
+                    BorderThickness="0"
+                    Command="{Binding CloseProgramCommand}">
+                        <Image Source="/Resources/Images/UI/HeaderBar/close.png"
+                       Width="10" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border>
+            <Menu Height="30"
+                DockPanel.Dock="Top"
+                FontSize="16"
+                VerticalAlignment="Center"
+                Background="#f0f0f0">
+                <MenuItem
+                    FocusVisualStyle="{x:Null}"
+                    Header="_File"
+                    VerticalAlignment="Center"
+                    Margin="6 0 0 0"
+                    DataContext="{Binding FileActions}">
+                    <MenuItem FontSize="12" Header="New" />
+                    <MenuItem FontSize="12" Header="Open..." Command="{Binding OpenFileCommand}" />
+                    <MenuItem FontSize="12" Header="Save" />
+                    <MenuItem FontSize="12" Header="Save All" />
+                </MenuItem>
+            </Menu>
+        </Border>
+
+        <TextBox
+            DockPanel.Dock="Bottom"
+            AcceptsReturn="True"
+            AcceptsTab="True"
+            BorderThickness="0"
+            FontSize="14"
+            Padding="10 12 10 12"
+            TextWrapping="Wrap"
+            Height="700"
+            FontFamily="Consolas"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto"
+            FocusVisualStyle="{x:Null}"
+            TextChanged="TextBox_TextChanged"
+            Text="{Binding Document.Content}"
+            DataContext="{Binding FileActions}" />
+
+    </StackPanel>
+</Window>
